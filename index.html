@@ -1,0 +1,2476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f79039" />
+  <meta name="description" content="Form Pengajuan Pindah Wilayah Responden SE2026 BPS Kota Pontianak" />
+  <title>Pindah Wilayah SE2026 | BPS Kota Pontianak</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --orange: #f79039;
+      --orange-dark: #de6f17;
+      --orange-soft: #fff3e8;
+      --blue: #123b66;
+      --blue-2: #0b2c4d;
+      --blue-soft: #edf5fc;
+      --green: #16875b;
+      --red: #d64545;
+      --yellow: #f5b942;
+      --text: #1d2939;
+      --muted: #667085;
+      --line: #e4e7ec;
+      --surface: rgba(255, 255, 255, 0.96);
+      --bg: #f6f8fb;
+      --shadow: 0 20px 50px rgba(18, 59, 102, 0.10);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 5%, rgba(247, 144, 57, 0.16), transparent 26%),
+        radial-gradient(circle at 90% 12%, rgba(18, 59, 102, 0.13), transparent 24%),
+        linear-gradient(180deg, #fbfcfe 0%, #f4f7fa 100%);
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Loading Screen */
+    #loadingScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(247, 144, 57, 0.20), transparent 30%),
+        linear-gradient(145deg, #0b2c4d 0%, #123b66 58%, #174f84 100%);
+      color: white;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #loadingScreen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loading-shape {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(2px);
+      opacity: 0.22;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .shape-1 {
+      width: 240px;
+      height: 240px;
+      background: var(--orange);
+      top: -70px;
+      left: -40px;
+    }
+
+    .shape-2 {
+      width: 190px;
+      height: 190px;
+      background: #ffffff;
+      right: -50px;
+      bottom: -30px;
+      animation-delay: 1.4s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-18px) scale(1.04); }
+    }
+
+    .loader-card {
+      position: relative;
+      width: min(88vw, 430px);
+      padding: 34px 28px;
+      text-align: center;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.22);
+    }
+
+    .loader-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 0 auto 22px;
+    }
+
+    .loader-brand-box {
+      width: 150px;
+      height: 82px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 10px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.95);
+      box-shadow: 0 15px 36px rgba(0,0,0,0.16);
+    }
+
+    .loader-brand-box.pjonta {
+      padding: 6px;
+    }
+
+    .loader-brand-box img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .loader-times {
+      color: #ffd8b8;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .loader-card h1 {
+      margin: 0 0 8px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(24px, 6vw, 34px);
+      letter-spacing: -0.04em;
+    }
+
+    .loader-card p {
+      margin: 0;
+      color: rgba(255,255,255,0.80);
+      line-height: 1.6;
+    }
+
+    .loading-bar {
+      height: 8px;
+      margin-top: 26px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+    }
+
+    .loading-bar span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #ffd7b5, var(--orange), #ffd7b5);
+      animation: loading 1.8s ease forwards;
+    }
+
+    @keyframes loading {
+      0% { width: 0%; }
+      40% { width: 48%; }
+      75% { width: 82%; }
+      100% { width: 100%; }
+    }
+
+    .loading-status {
+      margin-top: 12px !important;
+      font-size: 13px;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 14px 20px;
+      background: rgba(255,255,255,0.84);
+      border-bottom: 1px solid rgba(228,231,236,0.8);
+      backdrop-filter: blur(16px);
+    }
+
+    .header-inner {
+      width: min(1160px, 100%);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      color: white;
+      border-radius: 14px;
+      background: linear-gradient(145deg, var(--orange), #ffad66);
+      box-shadow: 0 10px 24px rgba(247,144,57,0.28);
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: var(--blue);
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text span {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .connection-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: #edf9f4;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .connection-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 0 4px rgba(22,135,91,0.12);
+    }
+
+
+    .page-nav {
+      position: sticky;
+      top: 73px;
+      z-index: 90;
+      padding: 10px 20px;
+      background: rgba(246,248,251,0.88);
+      border-bottom: 1px solid rgba(228,231,236,0.76);
+      backdrop-filter: blur(14px);
+    }
+
+    .page-nav-inner {
+      width: min(1160px, 100%);
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+    }
+
+    .page-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 15px;
+      border: 0;
+      border-radius: 12px;
+      color: #667085;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 800;
+      transition: 0.2s ease;
+    }
+
+    .page-tab:hover {
+      color: var(--blue);
+      background: rgba(255,255,255,0.72);
+    }
+
+    .page-tab.active {
+      color: white;
+      background: var(--blue);
+      box-shadow: 0 9px 22px rgba(18,59,102,0.20);
+    }
+
+    .page-tab-icon {
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .app-page {
+      display: none;
+      animation: pageFade 0.28s ease;
+    }
+
+    .app-page.active {
+      display: block;
+    }
+
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Main */
+    main {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 38px 0 42px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 24px;
+    }
+
+    .hero-copy,
+    .hero-info {
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 5vw, 48px);
+      color: white;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(255,255,255,0.16), transparent 28%),
+        linear-gradient(140deg, var(--blue-2), var(--blue));
+    }
+
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      right: -80px;
+      bottom: -110px;
+      border: 36px solid rgba(247,144,57,0.28);
+      border-radius: 50%;
+    }
+
+    .eyebrow {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.10);
+      color: #ffe3ca;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .hero-copy h2 {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -0.045em;
+    }
+
+    .hero-copy p {
+      position: relative;
+      z-index: 1;
+      max-width: 690px;
+      margin: 18px 0 0;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.75;
+    }
+
+    .hero-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px;
+      background: var(--surface);
+      border: 1px solid rgba(228,231,236,0.8);
+    }
+
+    .hero-info-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 17px;
+      background: var(--orange-soft);
+      color: var(--orange-dark);
+      font-size: 25px;
+    }
+
+    .hero-info h3 {
+      margin: 18px 0 8px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: var(--blue);
+      font-size: 18px;
+    }
+
+    .hero-info p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .step-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #475467;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .step-number {
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .form-card {
+      padding: clamp(22px, 4vw, 36px);
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid rgba(228,231,236,0.9);
+      box-shadow: var(--shadow);
+    }
+
+    .form-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .form-heading h3 {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: var(--blue);
+      font-size: 24px;
+      letter-spacing: -0.03em;
+    }
+
+    .form-heading p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .required-note {
+      flex: 0 0 auto;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: #fff7ed;
+      color: #b54708;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .section-block {
+      margin-top: 30px;
+      padding-top: 28px;
+      border-top: 1px dashed #d8dee8;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: white;
+      background: var(--blue);
+      font-size: 20px;
+    }
+
+    .section-title.destination .section-icon {
+      background: var(--orange);
+    }
+
+    .section-title h4 {
+      margin: 0;
+      color: var(--blue);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 17px;
+    }
+
+    .section-title p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .field {
+      grid-column: span 4;
+    }
+
+    .field.span-6 {
+      grid-column: span 6;
+    }
+
+    .field.span-12 {
+      grid-column: span 12;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #344054;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .label-help {
+      margin-left: 4px;
+      color: #98a2b3;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .control {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid #d0d5dd;
+      border-radius: 13px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .control:hover {
+      border-color: #b8c0cc;
+    }
+
+    .control:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 4px rgba(247,144,57,0.13);
+    }
+
+    .control:disabled {
+      cursor: not-allowed;
+      color: #98a2b3;
+      background: #f2f4f7;
+    }
+
+    textarea.control {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .allocation-card {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px solid #e6eaf0;
+    }
+
+    .allocation-item {
+      min-width: 0;
+      padding: 12px;
+      border-radius: 12px;
+      background: white;
+      border: 1px solid #edf0f3;
+    }
+
+    .allocation-item span {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .allocation-item strong {
+      display: block;
+      overflow: hidden;
+      color: var(--blue);
+      font-size: 13px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .empty-allocation {
+      grid-column: 1 / -1;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+
+
+    .respondent-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .respondent-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 42px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .remove-respondent {
+      width: 42px;
+      height: 42px;
+      border: 0;
+      border-radius: 12px;
+      color: #b42318;
+      background: #fef3f2;
+      font-size: 24px;
+      line-height: 1;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .remove-respondent:hover {
+      transform: translateY(-1px);
+      background: #fee4e2;
+    }
+
+    .remove-respondent:disabled {
+      cursor: not-allowed;
+      color: #98a2b3;
+      background: #f2f4f7;
+      transform: none;
+    }
+
+    .add-respondent-button {
+      margin-top: 10px;
+      padding: 0;
+      border: 0;
+      color: var(--orange-dark);
+      background: transparent;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .field-hint {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 30px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 13px;
+      font-weight: 800;
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+      transform: none;
+    }
+
+    .btn-secondary {
+      color: #475467;
+      background: #f2f4f7;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-width: 190px;
+      color: white;
+      background: linear-gradient(135deg, var(--orange), #f27d22);
+      box-shadow: 0 12px 26px rgba(247,144,57,0.28);
+    }
+
+    .spinner {
+      width: 17px;
+      height: 17px;
+      border: 2px solid rgba(255,255,255,0.45);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    footer {
+      padding: 0 16px 34px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    footer strong {
+      color: var(--blue);
+    }
+
+    footer a {
+      color: var(--orange-dark);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+
+    .progress-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 18px;
+      padding: clamp(24px, 4vw, 36px);
+      color: white;
+      border-radius: var(--radius);
+      background:
+        radial-gradient(circle at 90% 10%, rgba(247,144,57,0.22), transparent 30%),
+        linear-gradient(140deg, var(--blue-2), var(--blue));
+      box-shadow: var(--shadow);
+    }
+
+    .progress-hero h2 {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -0.04em;
+    }
+
+    .progress-hero p {
+      margin: 10px 0 0;
+      color: rgba(255,255,255,0.76);
+      line-height: 1.65;
+    }
+
+    .progress-eyebrow {
+      margin-bottom: 12px;
+    }
+
+    .btn-progress-refresh {
+      flex: 0 0 auto;
+      color: var(--blue);
+      background: white;
+    }
+
+    .progress-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .summary-card {
+      padding: 20px;
+      border-radius: 18px;
+      background: white;
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 30px rgba(18,59,102,0.07);
+    }
+
+    .summary-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .summary-card strong {
+      display: block;
+      margin-top: 8px;
+      color: var(--blue);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 30px;
+    }
+
+    .summary-card.pending strong {
+      color: #b54708;
+    }
+
+    .summary-card.completed strong {
+      color: var(--green);
+    }
+
+    .progress-card {
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: white;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .progress-toolbar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .progress-toolbar h3 {
+      margin: 0;
+      color: var(--blue);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 20px;
+    }
+
+    .progress-toolbar p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .progress-filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .compact-control {
+      width: auto;
+      min-width: 175px;
+      min-height: 42px;
+      padding: 9px 12px;
+      font-size: 12px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .progress-table {
+      width: 100%;
+      min-width: 1120px;
+      border-collapse: collapse;
+    }
+
+    .progress-table th,
+    .progress-table td {
+      padding: 14px 15px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid #edf0f3;
+      font-size: 12px;
+    }
+
+    .progress-table th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      color: #475467;
+      background: #f8fafc;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .progress-table tbody tr:hover {
+      background: #fcfcfd;
+    }
+
+    .cell-primary {
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    .cell-secondary {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .status-pill.pending {
+      color: #b54708;
+      background: #fff7ed;
+    }
+
+    .status-pill.completed {
+      color: var(--green);
+      background: #edf9f4;
+    }
+
+    .status-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .progress-state {
+      padding: 56px 20px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .progress-state h4 {
+      margin: 12px 0 5px;
+      color: var(--blue);
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    .progress-state p {
+      margin: 0;
+      font-size: 12px;
+    }
+
+    .progress-empty-icon {
+      font-size: 38px;
+    }
+
+    .progress-spinner {
+      width: 30px;
+      height: 30px;
+      margin: 0 auto 12px;
+      border: 3px solid #e4e7ec;
+      border-top-color: var(--orange);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(11,44,77,0.58);
+      backdrop-filter: blur(6px);
+    }
+
+    .modal {
+      width: min(100%, 430px);
+      padding: 30px;
+      border-radius: 24px;
+      background: white;
+      box-shadow: 0 28px 80px rgba(0,0,0,0.24);
+      text-align: center;
+      animation: pop 0.25s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.94); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-icon {
+      width: 72px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      color: white;
+      background: var(--green);
+      font-size: 34px;
+      box-shadow: 0 14px 30px rgba(22,135,91,0.26);
+    }
+
+    .modal h3 {
+      margin: 0;
+      color: var(--blue);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 22px;
+    }
+
+    .modal p {
+      margin: 10px 0 22px;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .modal .btn {
+      width: 100%;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 1200;
+      max-width: min(380px, calc(100vw - 40px));
+      padding: 14px 16px;
+      color: white;
+      background: #101828;
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.24);
+      font-size: 13px;
+      font-weight: 600;
+      transform: translateY(30px);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s ease;
+    }
+
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    #toast.error {
+      background: var(--red);
+    }
+
+    /* Mobile */
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .field,
+      .field.span-6 {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .app-header {
+        padding: 12px 14px;
+      }
+
+      .brand-text span,
+      .connection-badge span:last-child {
+        display: none;
+      }
+
+      main {
+        width: min(100% - 20px, 1160px);
+        padding-top: 18px;
+      }
+
+      .hero {
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+
+      .hero-copy,
+      .hero-info,
+      .form-card {
+        border-radius: 18px;
+      }
+
+      .hero-copy {
+        padding: 26px 22px;
+      }
+
+      .hero-copy h2 {
+        font-size: 30px;
+      }
+
+      .loader-brand-box {
+        width: 118px;
+        height: 68px;
+      }
+
+      .loader-brand-row {
+        gap: 9px;
+      }
+
+      .hero-info {
+        padding: 22px;
+      }
+
+      .form-card {
+        padding: 22px 16px;
+      }
+
+      .form-heading {
+        display: block;
+      }
+
+      .required-note {
+        display: inline-block;
+        margin-top: 12px;
+      }
+
+      .field,
+      .field.span-6,
+      .field.span-12 {
+        grid-column: span 12;
+      }
+
+      .allocation-card {
+        grid-template-columns: 1fr;
+      }
+
+  
+    .respondent-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .respondent-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 42px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .remove-respondent {
+      width: 42px;
+      height: 42px;
+      border: 0;
+      border-radius: 12px;
+      color: #b42318;
+      background: #fef3f2;
+      font-size: 24px;
+      line-height: 1;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .remove-respondent:hover {
+      transform: translateY(-1px);
+      background: #fee4e2;
+    }
+
+    .remove-respondent:disabled {
+      cursor: not-allowed;
+      color: #98a2b3;
+      background: #f2f4f7;
+      transform: none;
+    }
+
+    .add-respondent-button {
+      margin-top: 10px;
+      padding: 0;
+      border: 0;
+      color: var(--orange-dark);
+      background: transparent;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .field-hint {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Loading Screen -->
+  <div id="loadingScreen">
+    <div class="loading-shape shape-1"></div>
+    <div class="loading-shape shape-2"></div>
+
+    <div class="loader-card">
+      <div class="loader-brand-row">
+        <div class="loader-brand-box">
+          <img src="logo-bps-kota-pontianak.png" alt="Logo BPS Kota Pontianak">
+        </div>
+        <div class="loader-times">×</div>
+        <div class="loader-brand-box pjonta">
+          <img src="logo-pj-onta.jpg" alt="Logo PJ Onta">
+        </div>
+      </div>
+      <h1>Pindah Wilayah SE2026</h1>
+      <p>Menyiapkan database wilayah dan alokasi petugas BPS Kota Pontianak.</p>
+      <div class="loading-bar"><span></span></div>
+      <p class="loading-status" id="loadingStatus">Menghubungkan ke database...</p>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">PW</div>
+        <div class="brand-text">
+          <strong>Pindah Wilayah SE2026</strong>
+          <span>BPS Kota Pontianak</span>
+        </div>
+      </div>
+
+      <div class="connection-badge" id="connectionBadge">
+        <span class="connection-dot"></span>
+        <span id="connectionText">Memuat data</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="page-nav" aria-label="Navigasi aplikasi">
+    <div class="page-nav-inner">
+      <button type="button" class="page-tab active" data-page="submissionPage">
+        <span class="page-tab-icon">＋</span>
+        Pengajuan
+      </button>
+      <button type="button" class="page-tab" data-page="progressPage">
+        <span class="page-tab-icon">◷</span>
+        Progress Pengajuan
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <div id="submissionPage" class="app-page active">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Inovasi Pendukung SE2026</div>
+        <h2>Pengajuan realokasi wilayah responden, lebih rapi dan terpantau.</h2>
+        <p>
+          Gunakan formulir ini untuk mengajukan pemindahan responden prelist yang
+          tercatat pada alokasi wilayah yang tidak sesuai dengan kondisi lapangan.
+        </p>
+      </div>
+
+      <aside class="hero-info">
+        <div class="hero-info-icon">🧭</div>
+        <h3>Alur Pengajuan</h3>
+        <p>Pastikan responden dan wilayah tujuan sudah diverifikasi sebelum pengajuan dikirim.</p>
+
+        <div class="step-list">
+          <div class="step-item"><span class="step-number">1</span> Pilih PML pengusul</div>
+          <div class="step-item"><span class="step-number">2</span> Tentukan wilayah awal</div>
+          <div class="step-item"><span class="step-number">3</span> Tentukan wilayah tujuan</div>
+          <div class="step-item"><span class="step-number">4</span> Kirim pengajuan ke admin</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="form-card">
+      <div class="form-heading">
+        <div>
+          <h3>Form Pengajuan Pindah Wilayah</h3>
+          <p>Kolom bertanda bintang wajib diisi sebelum pengajuan dikirim.</p>
+        </div>
+        <div class="required-note">* Wajib diisi</div>
+      </div>
+
+      <form id="transferForm" novalidate>
+        <div class="form-grid">
+          <div class="field span-6">
+            <label for="pengusul">Nama PML Pengusul *</label>
+            <select id="pengusul" class="control" required>
+              <option value="">Pilih nama PML</option>
+            </select>
+          </div>
+
+          <div class="field span-6">
+            <label>Nama Responden *</label>
+            <div id="respondentList" class="respondent-list">
+              <div class="respondent-row">
+                <input
+                  class="control respondent-input"
+                  type="text"
+                  placeholder="Masukkan nama responden sesuai prelist"
+                  autocomplete="off"
+                  required
+                />
+                <button type="button" class="remove-respondent" aria-label="Hapus responden" title="Hapus responden">×</button>
+              </div>
+            </div>
+            <button type="button" id="addRespondentButton" class="add-respondent-button">
+              + Tambah Responden
+            </button>
+            <p class="field-hint">Semua responden akan menggunakan wilayah awal dan tujuan yang sama.</p>
+          </div>
+        </div>
+
+        <!-- Wilayah Awal -->
+        <div class="section-block">
+          <div class="section-title">
+            <div class="section-icon">A</div>
+            <div>
+              <h4>Wilayah Awal Responden</h4>
+              <p>Lokasi responden sebagaimana tercatat pada alokasi awal.</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="asalKecamatan">Kecamatan *</label>
+              <select id="asalKecamatan" class="control" required>
+                <option value="">Pilih kecamatan</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="asalKelurahan">Kelurahan *</label>
+              <select id="asalKelurahan" class="control" required disabled>
+                <option value="">Pilih kelurahan</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="asalSls">Nama SLS/SubSLS *</label>
+              <select id="asalSls" class="control" required disabled>
+                <option value="">Pilih SLS/SubSLS awal</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="allocation-card" id="asalAllocation">
+            <div class="empty-allocation">Pilih SLS/SubSLS untuk melihat alokasi petugas awal.</div>
+          </div>
+        </div>
+
+        <!-- Wilayah Tujuan -->
+        <div class="section-block">
+          <div class="section-title destination">
+            <div class="section-icon">B</div>
+            <div>
+              <h4>Wilayah Tujuan Realokasi</h4>
+              <p>Lokasi yang benar berdasarkan hasil verifikasi lapangan.</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="tujuanKecamatan">Kecamatan *</label>
+              <select id="tujuanKecamatan" class="control" required>
+                <option value="">Pilih kecamatan</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="tujuanKelurahan">Kelurahan *</label>
+              <select id="tujuanKelurahan" class="control" required disabled>
+                <option value="">Pilih kelurahan</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="tujuanSls">Nama SLS/SubSLS *</label>
+              <select id="tujuanSls" class="control" required disabled>
+                <option value="">Pilih SLS/SubSLS tujuan</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="allocation-card" id="tujuanAllocation">
+            <div class="empty-allocation">Pilih SLS/SubSLS untuk melihat alokasi petugas tujuan.</div>
+          </div>
+        </div>
+
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="resetButton">Reset Form</button>
+          <button type="submit" class="btn btn-primary" id="submitButton">
+            <span id="submitText">Kirim Pengajuan</span>
+          </button>
+        </div>
+      </form>
+    </section>
+    </div>
+
+    <div id="progressPage" class="app-page">
+      <section class="progress-hero">
+        <div>
+          <div class="eyebrow progress-eyebrow">Monitoring Pengajuan</div>
+          <h2>Progress Pindah Wilayah</h2>
+          <p>Lihat status pengajuan yang sudah dikirim dan tindak lanjut pemindahan oleh admin.</p>
+        </div>
+        <button type="button" id="refreshProgressButton" class="btn btn-progress-refresh">
+          ↻ Muat Ulang
+        </button>
+      </section>
+
+      <section class="progress-summary">
+        <article class="summary-card">
+          <span>Total Pengajuan</span>
+          <strong id="summaryTotal">0</strong>
+        </article>
+        <article class="summary-card pending">
+          <span>Belum Dipindahkan</span>
+          <strong id="summaryPending">0</strong>
+        </article>
+        <article class="summary-card completed">
+          <span>Sudah Dipindahkan</span>
+          <strong id="summaryCompleted">0</strong>
+        </article>
+      </section>
+
+      <section class="progress-card">
+        <div class="progress-toolbar">
+          <div>
+            <h3>Daftar Pengajuan</h3>
+            <p>Filter berdasarkan PML pengusul atau cari nama responden/SubSLS.</p>
+          </div>
+          <div class="progress-filters">
+            <select id="progressPmlFilter" class="control compact-control">
+              <option value="">Semua PML Pengusul</option>
+            </select>
+            <select id="progressStatusFilter" class="control compact-control">
+              <option value="">Semua Status</option>
+              <option value="pending">Belum Dipindahkan</option>
+              <option value="completed">Sudah Dipindahkan</option>
+            </select>
+            <input id="progressSearch" class="control compact-control" type="search"
+              placeholder="Cari responden/SubSLS...">
+          </div>
+        </div>
+
+        <div id="progressLoading" class="progress-state hidden">
+          <div class="progress-spinner"></div>
+          <p>Memuat progress pengajuan...</p>
+        </div>
+
+        <div id="progressEmpty" class="progress-state hidden">
+          <div class="progress-empty-icon">⌕</div>
+          <h4>Belum ada data yang cocok</h4>
+          <p>Coba ubah filter atau kata pencarian.</p>
+        </div>
+
+        <div id="progressTableWrap" class="table-wrap">
+          <table class="progress-table">
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Pengusul</th>
+                <th>Nama Responden</th>
+                <th>Wilayah Awal</th>
+                <th>Wilayah Tujuan</th>
+                <th>Alokasi Tujuan</th>
+                <th>Status</th>
+                <th>Waktu Pengajuan</th>
+              </tr>
+            </thead>
+            <tbody id="progressTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    Pindah Wilayah SE2026 BPS Kota Pontianak by
+    <a href="https://www.instagram.com/yovie.wibowo/" target="_blank" rel="noopener noreferrer">yovie.wibowo</a>
+  </footer>
+
+  <!-- Success Modal -->
+  <div class="modal-backdrop hidden" id="successModal">
+    <div class="modal">
+      <div class="modal-icon">✓</div>
+      <h3>Pengajuan Berhasil Dikirim</h3>
+      <p id="successMessage">
+        Data pengajuan telah masuk ke database dan siap ditindaklanjuti oleh admin.
+      </p>
+      <button class="btn btn-primary" id="closeModalButton">Buat Pengajuan Baru</button>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    /*
+      ================================================================
+      KONFIGURASI
+      ================================================================
+      Setelah Apps Script selesai dibuat dan di-deploy sebagai Web App,
+      tempel URL /exec pada variabel API_URL di bawah ini.
+
+      Contoh:
+      const API_URL = "https://script.google.com/macros/s/ABC123/exec";
+    */
+    const API_URL = "https://script.google.com/macros/s/AKfycbwKpbOQuXdJabhGEHKw4dthoGeeQ0qgEOGTR5-dxbwgaQ16RuG6H2-4zxz8dbc3Y1Ca/exec";
+
+    /*
+      Jika API_URL masih kosong, aplikasi memakai data demo agar tampilan
+      dan alur dropdown tetap bisa diuji langsung.
+    */
+    const DEMO_DATA = [
+      {
+        idsubsls: "61710100010001",
+        nmsls: "RT 001 RW 001",
+        kdkec: "01",
+        nmkec: "PONTIANAK SELATAN",
+        kdkel: "001",
+        nmkel: "BENUA MELAYU LAUT",
+        kdsls: "001",
+        PPL: "ANDI SETIAWAN",
+        PML: "SITI RAHMA",
+        "PJ KUDA": "BUDI SANTOSO"
+      },
+      {
+        idsubsls: "61710100010002",
+        nmsls: "RT 002 RW 001",
+        kdkec: "01",
+        nmkec: "PONTIANAK SELATAN",
+        kdkel: "001",
+        nmkel: "BENUA MELAYU LAUT",
+        kdsls: "001",
+        PPL: "RINA APRILIA",
+        PML: "SITI RAHMA",
+        "PJ KUDA": "BUDI SANTOSO"
+      },
+      {
+        idsubsls: "61710100020001",
+        nmsls: "RT 001 RW 002",
+        kdkec: "01",
+        nmkec: "PONTIANAK SELATAN",
+        kdkel: "002",
+        nmkel: "AKCAYA",
+        kdsls: "002",
+        PPL: "DODI KURNIAWAN",
+        PML: "NURHAYATI",
+        "PJ KUDA": "BUDI SANTOSO"
+      },
+      {
+        idsubsls: "61710200010001",
+        nmsls: "RT 001 RW 001",
+        kdkec: "02",
+        nmkec: "PONTIANAK TENGGARA",
+        kdkel: "001",
+        nmkel: "BANGKA BELITUNG LAUT",
+        kdsls: "001",
+        PPL: "MAYA PUTRI",
+        PML: "AGUS SALIM",
+        "PJ KUDA": "FAJAR HIDAYAT"
+      },
+      {
+        idsubsls: "61710300080003",
+        nmsls: "RT 003 RW 001",
+        kdkec: "03",
+        nmkec: "PONTIANAK BARAT",
+        kdkel: "008",
+        nmkel: "SUNGAI BELIUNG",
+        kdsls: "003",
+        PPL: "KAMALIAH",
+        PML: "ANDRI KURNIAWAN PRATAMA",
+        "PJ KUDA": "YOVIE WIBOWO"
+      },
+      {
+        idsubsls: "61710400010001",
+        nmsls: "RT 001 RW 001",
+        kdkec: "04",
+        nmkec: "PONTIANAK KOTA",
+        kdkel: "001",
+        nmkel: "SUNGAI BANGKONG",
+        kdsls: "001",
+        PPL: "DEWI LESTARI",
+        PML: "RIZKY PRATAMA",
+        "PJ KUDA": "FAJAR HIDAYAT"
+      },
+      {
+        idsubsls: "61710500010001",
+        nmsls: "RT 001 RW 001",
+        kdkec: "05",
+        nmkec: "PONTIANAK TIMUR",
+        kdkel: "001",
+        nmkel: "DALAM BUGIS",
+        kdsls: "001",
+        PPL: "RIDWAN",
+        PML: "NURHAYATI",
+        "PJ KUDA": "BUDI SANTOSO"
+      },
+      {
+        idsubsls: "61710600010001",
+        nmsls: "RT 001 RW 001",
+        kdkec: "06",
+        nmkec: "PONTIANAK UTARA",
+        kdkel: "001",
+        nmkel: "SIANTAN HULU",
+        kdsls: "001",
+        PPL: "PUTRI AYU",
+        PML: "AGUS SALIM",
+        "PJ KUDA": "FAJAR HIDAYAT"
+      }
+    ];
+
+    let wilayahData = [];
+    let progressData = [];
+    let progressLoaded = false;
+
+    const el = (id) => document.getElementById(id);
+
+    const fields = {
+      pengusul: el("pengusul"),
+      asalKecamatan: el("asalKecamatan"),
+      asalKelurahan: el("asalKelurahan"),
+      asalSls: el("asalSls"),
+
+      tujuanKecamatan: el("tujuanKecamatan"),
+      tujuanKelurahan: el("tujuanKelurahan"),
+      tujuanSls: el("tujuanSls")
+    };
+
+    document.addEventListener("DOMContentLoaded", initialiseApp);
+
+    async function initialiseApp() {
+      setLoadingStatus("Memuat referensi wilayah...");
+
+      try {
+        wilayahData = await fetchWilayahData();
+
+        if (!Array.isArray(wilayahData) || wilayahData.length === 0) {
+          throw new Error("Data wilayah kosong.");
+        }
+
+        populatePml();
+        populateKecamatan(fields.asalKecamatan);
+        populateKecamatan(fields.tujuanKecamatan);
+        bindEvents();
+        updateRespondentButtons();
+
+        setConnectionState(
+          API_URL ? "Database terhubung" : "Mode demo",
+          API_URL ? "online" : "demo"
+        );
+
+        setLoadingStatus(`${wilayahData.length} wilayah berhasil dimuat`);
+      } catch (error) {
+        console.error(error);
+        wilayahData = DEMO_DATA;
+        populatePml();
+        populateKecamatan(fields.asalKecamatan);
+        populateKecamatan(fields.tujuanKecamatan);
+        bindEvents();
+        updateRespondentButtons();
+        setConnectionState("Mode demo", "demo");
+        setLoadingStatus("Menggunakan data demo");
+        showToast("Database belum dapat diakses. Aplikasi memakai data demo.", true);
+      } finally {
+        setTimeout(() => {
+          el("loadingScreen").classList.add("fade-out");
+        }, 800);
+      }
+    }
+
+    async function fetchWilayahData() {
+      if (!API_URL) {
+        await wait(900);
+        return DEMO_DATA;
+      }
+
+      const response = await fetch(`${API_URL}?action=getWilayah`, {
+        method: "GET",
+        redirect: "follow"
+      });
+
+      if (!response.ok) {
+        throw new Error(`Gagal memuat database: ${response.status}`);
+      }
+
+      const result = await response.json();
+
+      if (!result.success) {
+        throw new Error(result.message || "Gagal mengambil data wilayah.");
+      }
+
+      return result.data;
+    }
+
+    function bindEvents() {
+      fields.asalKecamatan.addEventListener("change", () => {
+        populateKelurahan(
+          fields.asalKecamatan.value,
+          fields.asalKelurahan,
+          fields.asalSls
+        );
+        clearAllocation("asalAllocation", "Pilih SLS/SubSLS untuk melihat alokasi petugas awal.");
+      });
+
+      fields.tujuanKecamatan.addEventListener("change", () => {
+        populateKelurahan(
+          fields.tujuanKecamatan.value,
+          fields.tujuanKelurahan,
+          fields.tujuanSls
+        );
+        clearAllocation("tujuanAllocation", "Pilih SLS/SubSLS untuk melihat alokasi petugas tujuan.");
+      });
+
+      fields.asalKelurahan.addEventListener("change", () => {
+        populateSls(
+          fields.asalKecamatan.value,
+          fields.asalKelurahan.value,
+          fields.asalSls
+        );
+        clearAllocation("asalAllocation", "Pilih SLS/SubSLS untuk melihat alokasi petugas awal.");
+      });
+
+      fields.tujuanKelurahan.addEventListener("change", () => {
+        populateSls(
+          fields.tujuanKecamatan.value,
+          fields.tujuanKelurahan.value,
+          fields.tujuanSls
+        );
+        clearAllocation("tujuanAllocation", "Pilih SLS/SubSLS untuk melihat alokasi petugas tujuan.");
+      });
+
+      fields.asalSls.addEventListener("change", () => {
+        renderAllocation(fields.asalSls.value, "asalAllocation");
+      });
+
+      fields.tujuanSls.addEventListener("change", () => {
+        renderAllocation(fields.tujuanSls.value, "tujuanAllocation");
+      });
+
+      document.querySelectorAll(".page-tab").forEach(tab => {
+        tab.addEventListener("click", () => switchPage(tab.dataset.page));
+      });
+
+      el("refreshProgressButton").addEventListener("click", () => loadProgress(true));
+      el("progressPmlFilter").addEventListener("change", renderProgress);
+      el("progressStatusFilter").addEventListener("change", renderProgress);
+      el("progressSearch").addEventListener("input", renderProgress);
+
+      el("addRespondentButton").addEventListener("click", addRespondentRow);
+      el("respondentList").addEventListener("click", handleRespondentListClick);
+      el("respondentList").addEventListener("input", updateRespondentButtons);
+
+      el("transferForm").addEventListener("submit", handleSubmit);
+      el("resetButton").addEventListener("click", resetForm);
+      el("closeModalButton").addEventListener("click", () => {
+        el("successModal").classList.add("hidden");
+        resetForm();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    function populatePml() {
+      const pmlNames = uniqueSorted(
+        wilayahData.map(item => normaliseText(item.PML)).filter(Boolean)
+      );
+
+      setOptions(fields.pengusul, pmlNames, "Pilih nama PML");
+    }
+
+    function populateKecamatan(selectElement) {
+      const kecamatanMap = new Map();
+
+      wilayahData.forEach(item => {
+        const name = normaliseText(item.nmkec);
+        if (!name) return;
+        if (!kecamatanMap.has(name)) {
+          kecamatanMap.set(name, String(item.kdkec || ""));
+        }
+      });
+
+      const kecamatanList = [...kecamatanMap.entries()]
+        .sort((a, b) => compareCodes(a[1], b[1]) || a[0].localeCompare(b[0], "id"))
+        .map(([name]) => name);
+
+      setOptions(selectElement, kecamatanList, "Pilih kecamatan");
+    }
+
+    function populateKelurahan(kecamatan, kelurahanSelect, slsSelect) {
+      resetSelect(kelurahanSelect, "Pilih kelurahan");
+      resetSelect(slsSelect, "Pilih SLS/SubSLS");
+
+      if (!kecamatan) {
+        kelurahanSelect.disabled = true;
+        slsSelect.disabled = true;
+        return;
+      }
+
+      const kelurahanMap = new Map();
+
+      wilayahData
+        .filter(item => normaliseText(item.nmkec) === kecamatan)
+        .forEach(item => {
+          const name = normaliseText(item.nmkel);
+          if (!name) return;
+          if (!kelurahanMap.has(name)) {
+            kelurahanMap.set(name, String(item.kdkel || ""));
+          }
+        });
+
+      const kelurahanList = [...kelurahanMap.entries()]
+        .sort((a, b) => compareCodes(a[1], b[1]) || a[0].localeCompare(b[0], "id"))
+        .map(([name]) => name);
+
+      setOptions(kelurahanSelect, kelurahanList, "Pilih kelurahan");
+      kelurahanSelect.disabled = false;
+      slsSelect.disabled = true;
+    }
+
+    function populateSls(kecamatan, kelurahan, slsSelect) {
+      resetSelect(slsSelect, "Pilih SLS/SubSLS");
+
+      if (!kecamatan || !kelurahan) {
+        slsSelect.disabled = true;
+        return;
+      }
+
+      const slsList = wilayahData
+        .filter(item =>
+          normaliseText(item.nmkec) === kecamatan &&
+          normaliseText(item.nmkel) === kelurahan
+        )
+        .sort((a, b) =>
+          compareCodes(a.kdsls, b.kdsls) ||
+          compareCodes(a.idsubsls, b.idsubsls) ||
+          String(a.nmsls || "").localeCompare(String(b.nmsls || ""), "id", { numeric: true })
+        );
+
+      const fragment = document.createDocumentFragment();
+
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "Pilih SLS/SubSLS";
+      fragment.appendChild(placeholder);
+
+      slsList.forEach(item => {
+        const option = document.createElement("option");
+        option.value = String(item.idsubsls || "");
+        option.textContent = `${item.nmsls || "-"} — ${item.idsubsls || "-"}`;
+        fragment.appendChild(option);
+      });
+
+      slsSelect.innerHTML = "";
+      slsSelect.appendChild(fragment);
+      slsSelect.disabled = false;
+    }
+
+    function renderAllocation(idsubsls, containerId) {
+      const container = el(containerId);
+      const selected = wilayahData.find(
+        item => String(item.idsubsls || "") === String(idsubsls || "")
+      );
+
+      if (!selected) {
+        clearAllocation(containerId, "Data alokasi belum tersedia.");
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="allocation-item">
+          <span>PPL</span>
+          <strong title="${escapeHtml(selected.PPL || "-")}">${escapeHtml(selected.PPL || "-")}</strong>
+        </div>
+        <div class="allocation-item">
+          <span>PML</span>
+          <strong title="${escapeHtml(selected.PML || "-")}">${escapeHtml(selected.PML || "-")}</strong>
+        </div>
+        <div class="allocation-item">
+          <span>PJ KUDA</span>
+          <strong title="${escapeHtml(selected["PJ KUDA"] || "-")}">${escapeHtml(selected["PJ KUDA"] || "-")}</strong>
+        </div>
+      `;
+    }
+
+    function clearAllocation(containerId, message) {
+      el(containerId).innerHTML = `<div class="empty-allocation">${escapeHtml(message)}</div>`;
+    }
+
+    async function handleSubmit(event) {
+      event.preventDefault();
+
+      if (!validateForm()) return;
+
+      const asal = getSelectedRegion(fields.asalSls.value);
+      const tujuan = getSelectedRegion(fields.tujuanSls.value);
+
+      if (!asal || !tujuan) {
+        showToast("Data wilayah belum lengkap.", true);
+        return;
+      }
+
+      if (asal.idsubsls === tujuan.idsubsls) {
+        showToast("Wilayah awal dan wilayah tujuan tidak boleh sama.", true);
+        fields.tujuanSls.focus();
+        return;
+      }
+
+      const respondents = getRespondentNames();
+
+      const payload = {
+        action: "submitPengajuan",
+        pengusul: fields.pengusul.value,
+        subSlsAwal: asal.idsubsls,
+        respondents,
+        subSlsTujuan: tujuan.idsubsls
+      };
+
+      setSubmitting(true);
+
+      try {
+        if (!API_URL) {
+          await wait(1100);
+          console.table(payload);
+        } else {
+          const response = await fetch(API_URL, {
+            method: "POST",
+            redirect: "follow",
+            headers: {
+              "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const result = await response.json();
+
+          if (!result.success) {
+            throw new Error(result.message || "Pengajuan gagal disimpan.");
+          }
+        }
+
+        el("successMessage").textContent =
+          `${payload.respondents.length} responden berhasil diajukan dan dicatat sebagai ${payload.respondents.length} baris terpisah di database.`;
+
+        progressLoaded = false;
+        el("successModal").classList.remove("hidden");
+      } catch (error) {
+        console.error(error);
+        showToast(error.message || "Terjadi kesalahan saat mengirim pengajuan.", true);
+      } finally {
+        setSubmitting(false);
+      }
+    }
+
+    function validateForm() {
+      const requiredFields = [
+        fields.pengusul,
+        fields.asalKecamatan,
+        fields.asalKelurahan,
+        fields.asalSls,
+        fields.tujuanKecamatan,
+        fields.tujuanKelurahan,
+        fields.tujuanSls
+      ];
+
+      for (const field of requiredFields) {
+        if (!String(field.value || "").trim()) {
+          field.focus();
+          showToast("Mohon lengkapi seluruh kolom wajib.", true);
+          return false;
+        }
+      }
+
+      const respondentInputs = [...document.querySelectorAll(".respondent-input")];
+      const respondents = getRespondentNames();
+
+      if (respondents.length === 0) {
+        respondentInputs[0]?.focus();
+        showToast("Masukkan setidaknya satu nama responden.", true);
+        return false;
+      }
+
+      const invalidInput = respondentInputs.find(input => {
+        const value = input.value.trim();
+        return value && value.length < 2;
+      });
+
+      if (invalidInput) {
+        invalidInput.focus();
+        showToast("Nama responden terlalu pendek.", true);
+        return false;
+      }
+
+      const duplicates = respondents.filter(
+        (name, index) => respondents.findIndex(item => item.toUpperCase() === name.toUpperCase()) !== index
+      );
+
+      if (duplicates.length > 0) {
+        showToast("Terdapat nama responden yang ditulis lebih dari sekali.", true);
+        return false;
+      }
+
+      return true;
+    }
+
+
+
+    function switchPage(pageId) {
+      document.querySelectorAll(".app-page").forEach(page => {
+        page.classList.toggle("active", page.id === pageId);
+      });
+
+      document.querySelectorAll(".page-tab").forEach(tab => {
+        tab.classList.toggle("active", tab.dataset.page === pageId);
+      });
+
+      if (pageId === "progressPage" && !progressLoaded) {
+        loadProgress();
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function loadProgress(force = false) {
+      if (progressLoaded && !force) {
+        renderProgress();
+        return;
+      }
+
+      setProgressLoading(true);
+
+      try {
+        if (!API_URL) {
+          await wait(600);
+          progressData = buildDemoProgress();
+        } else {
+          const response = await fetch(`${API_URL}?action=getPengajuan&_=${Date.now()}`, {
+            method: "GET",
+            redirect: "follow"
+          });
+
+          if (!response.ok) {
+            throw new Error(`Gagal memuat progress: ${response.status}`);
+          }
+
+          const result = await response.json();
+
+          if (!result.success) {
+            throw new Error(result.message || "Gagal mengambil data progress.");
+          }
+
+          progressData = Array.isArray(result.data) ? result.data : [];
+        }
+
+        progressLoaded = true;
+        populateProgressPmlFilter();
+        renderProgress();
+      } catch (error) {
+        console.error(error);
+        showToast(error.message || "Progress tidak dapat dimuat.", true);
+        progressData = [];
+        renderProgress();
+      } finally {
+        setProgressLoading(false);
+      }
+    }
+
+    function populateProgressPmlFilter() {
+      const current = el("progressPmlFilter").value;
+      const names = uniqueSorted(
+        progressData.map(item => normaliseText(item.pengusul)).filter(Boolean)
+      );
+
+      setOptions(el("progressPmlFilter"), names, "Semua PML Pengusul");
+      el("progressPmlFilter").value = names.includes(current) ? current : "";
+    }
+
+    function renderProgress() {
+      const pml = el("progressPmlFilter").value;
+      const status = el("progressStatusFilter").value;
+      const keyword = el("progressSearch").value.trim().toUpperCase();
+
+      const filtered = progressData.filter(item => {
+        const completed = toBoolean(item.done);
+        const searchable = [
+          item.nomor,
+          item.pengusul,
+          item.namaResponden,
+          item.subSlsAwal,
+          item.namaSubSlsAwal,
+          item.subSlsTujuan,
+          item.namaSubSlsTujuan,
+          item.ppl,
+          item.pml,
+          item.pjKuda
+        ].join(" ").toUpperCase();
+
+        return (!pml || normaliseText(item.pengusul) === pml) &&
+          (!status || (status === "completed" ? completed : !completed)) &&
+          (!keyword || searchable.includes(keyword));
+      });
+
+      const total = progressData.length;
+      const completedCount = progressData.filter(item => toBoolean(item.done)).length;
+
+      el("summaryTotal").textContent = total;
+      el("summaryPending").textContent = total - completedCount;
+      el("summaryCompleted").textContent = completedCount;
+
+      const body = el("progressTableBody");
+      const empty = el("progressEmpty");
+      const table = el("progressTableWrap");
+
+      if (filtered.length === 0) {
+        body.innerHTML = "";
+        empty.classList.remove("hidden");
+        table.classList.add("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      table.classList.remove("hidden");
+
+      body.innerHTML = filtered.map(item => {
+        const completed = toBoolean(item.done);
+        const statusText = completed ? "Sudah Dipindahkan" : "Belum Dipindahkan";
+        const statusClass = completed ? "completed" : "pending";
+
+        return `
+          <tr>
+            <td class="cell-primary">${escapeHtml(item.nomor || "-")}</td>
+            <td>${escapeHtml(item.pengusul || "-")}</td>
+            <td class="cell-primary">${escapeHtml(item.namaResponden || "-")}</td>
+            <td>
+              <span class="cell-primary">${escapeHtml(item.namaSubSlsAwal || "-")}</span>
+              <span class="cell-secondary">${escapeHtml(item.subSlsAwal || "-")}</span>
+            </td>
+            <td>
+              <span class="cell-primary">${escapeHtml(item.namaSubSlsTujuan || "-")}</span>
+              <span class="cell-secondary">${escapeHtml(item.subSlsTujuan || "-")}</span>
+            </td>
+            <td>
+              <span class="cell-primary">${escapeHtml(item.ppl || "-")}</span>
+              <span class="cell-secondary">PML: ${escapeHtml(item.pml || "-")} · PJ KUDA: ${escapeHtml(item.pjKuda || "-")}</span>
+            </td>
+            <td>
+              <span class="status-pill ${statusClass}">${statusText}</span>
+              ${completed && item.timestampSelesai
+                ? `<span class="cell-secondary">${escapeHtml(item.timestampSelesai)}</span>`
+                : ""}
+            </td>
+            <td>${escapeHtml(item.timestampPengusulan || "-")}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function setProgressLoading(isLoading) {
+      el("progressLoading").classList.toggle("hidden", !isLoading);
+      el("progressTableWrap").classList.toggle("hidden", isLoading);
+      el("progressEmpty").classList.add("hidden");
+      el("refreshProgressButton").disabled = isLoading;
+    }
+
+    function toBoolean(value) {
+      return value === true ||
+        String(value).toLowerCase() === "true" ||
+        String(value).toLowerCase() === "ya" ||
+        String(value) === "1";
+    }
+
+    function buildDemoProgress() {
+      return [
+        {
+          nomor: 1,
+          pengusul: "SITI RAHMA",
+          subSlsAwal: "61710100010001",
+          namaSubSlsAwal: "BENUA MELAYU LAUT - RT 001 RW 001",
+          namaResponden: "TOKO MAJU BERSAMA",
+          subSlsTujuan: "61710300080003",
+          namaSubSlsTujuan: "SUNGAI BELIUNG - RT 003 RW 001",
+          ppl: "KAMALIAH",
+          pml: "ANDRI KURNIAWAN PRATAMA",
+          pjKuda: "YOVIE WIBOWO",
+          done: false,
+          timestampPengusulan: "26/07/2026 16:30:12",
+          timestampSelesai: ""
+        },
+        {
+          nomor: 2,
+          pengusul: "AGUS SALIM",
+          subSlsAwal: "61710600010001",
+          namaSubSlsAwal: "SIANTAN HULU - RT 001 RW 001",
+          namaResponden: "WARUNG SEJAHTERA",
+          subSlsTujuan: "61710400010001",
+          namaSubSlsTujuan: "SUNGAI BANGKONG - RT 001 RW 001",
+          ppl: "DEWI LESTARI",
+          pml: "RIZKY PRATAMA",
+          pjKuda: "FAJAR HIDAYAT",
+          done: true,
+          timestampPengusulan: "25/07/2026 10:12:40",
+          timestampSelesai: "26/07/2026 09:04:11"
+        }
+      ];
+    }
+
+    function addRespondentRow() {
+      const container = el("respondentList");
+      const row = document.createElement("div");
+      row.className = "respondent-row";
+      row.innerHTML = `
+        <input
+          class="control respondent-input"
+          type="text"
+          placeholder="Masukkan nama responden sesuai prelist"
+          autocomplete="off"
+          required
+        />
+        <button type="button" class="remove-respondent" aria-label="Hapus responden" title="Hapus responden">×</button>
+      `;
+      container.appendChild(row);
+      row.querySelector("input").focus();
+      updateRespondentButtons();
+    }
+
+    function handleRespondentListClick(event) {
+      const button = event.target.closest(".remove-respondent");
+      if (!button) return;
+
+      const rows = document.querySelectorAll(".respondent-row");
+      if (rows.length <= 1) return;
+
+      button.closest(".respondent-row").remove();
+      updateRespondentButtons();
+    }
+
+    function updateRespondentButtons() {
+      const buttons = [...document.querySelectorAll(".remove-respondent")];
+      const disableRemove = buttons.length <= 1;
+      buttons.forEach(button => {
+        button.disabled = disableRemove;
+      });
+    }
+
+    function getRespondentNames() {
+      return [...document.querySelectorAll(".respondent-input")]
+        .map(input => input.value.trim())
+        .filter(Boolean);
+    }
+
+    function resetRespondentRows() {
+      el("respondentList").innerHTML = `
+        <div class="respondent-row">
+          <input
+            class="control respondent-input"
+            type="text"
+            placeholder="Masukkan nama responden sesuai prelist"
+            autocomplete="off"
+            required
+          />
+          <button type="button" class="remove-respondent" aria-label="Hapus responden" title="Hapus responden">×</button>
+        </div>
+      `;
+      updateRespondentButtons();
+    }
+
+    function resetForm() {
+      el("transferForm").reset();
+      resetRespondentRows();
+
+      resetSelect(fields.asalKelurahan, "Pilih kelurahan");
+      resetSelect(fields.asalSls, "Pilih SLS/SubSLS awal");
+      resetSelect(fields.tujuanKelurahan, "Pilih kelurahan");
+      resetSelect(fields.tujuanSls, "Pilih SLS/SubSLS tujuan");
+
+      fields.asalKelurahan.disabled = true;
+      fields.asalSls.disabled = true;
+      fields.tujuanKelurahan.disabled = true;
+      fields.tujuanSls.disabled = true;
+
+      clearAllocation("asalAllocation", "Pilih SLS/SubSLS untuk melihat alokasi petugas awal.");
+      clearAllocation("tujuanAllocation", "Pilih SLS/SubSLS untuk melihat alokasi petugas tujuan.");
+    }
+
+    function getSelectedRegion(idsubsls) {
+      return wilayahData.find(
+        item => String(item.idsubsls || "") === String(idsubsls || "")
+      );
+    }
+
+    function setOptions(selectElement, values, placeholderText) {
+      const fragment = document.createDocumentFragment();
+
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = placeholderText;
+      fragment.appendChild(placeholder);
+
+      values.forEach(value => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        fragment.appendChild(option);
+      });
+
+      selectElement.innerHTML = "";
+      selectElement.appendChild(fragment);
+    }
+
+    function resetSelect(selectElement, placeholderText) {
+      selectElement.innerHTML = `<option value="">${escapeHtml(placeholderText)}</option>`;
+    }
+
+    function compareCodes(a, b) {
+      return String(a || "").localeCompare(String(b || ""), "id", {
+        numeric: true,
+        sensitivity: "base"
+      });
+    }
+
+    function uniqueSorted(values) {
+      return [...new Set(values)].sort((a, b) =>
+        a.localeCompare(b, "id", { numeric: true, sensitivity: "base" })
+      );
+    }
+
+    function normaliseText(value) {
+      return String(value || "").trim().toUpperCase();
+    }
+
+    function setSubmitting(isSubmitting) {
+      const button = el("submitButton");
+      const text = el("submitText");
+
+      button.disabled = isSubmitting;
+      text.textContent = isSubmitting ? "Mengirim..." : "Kirim Pengajuan";
+
+      const oldSpinner = button.querySelector(".spinner");
+
+      if (isSubmitting && !oldSpinner) {
+        const spinner = document.createElement("span");
+        spinner.className = "spinner";
+        button.prepend(spinner);
+      } else if (!isSubmitting && oldSpinner) {
+        oldSpinner.remove();
+      }
+    }
+
+    function setConnectionState(text, mode) {
+      el("connectionText").textContent = text;
+      const badge = el("connectionBadge");
+
+      if (mode === "demo") {
+        badge.style.background = "#fff7ed";
+        badge.style.color = "#b54708";
+      } else {
+        badge.style.background = "#edf9f4";
+        badge.style.color = "#16875b";
+      }
+    }
+
+    function setLoadingStatus(text) {
+      el("loadingStatus").textContent = text;
+    }
+
+    function showToast(message, isError = false) {
+      const toast = el("toast");
+      toast.textContent = message;
+      toast.classList.toggle("error", isError);
+      toast.classList.add("show");
+
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3200);
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function wait(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+  </script>
+</body>
+</html>
